@@ -188,7 +188,8 @@ export function Diagnostico({ onIrParaChecklist }: { onIrParaChecklist: () => vo
           exclusivamente pelo Domicílio Tributário Eletrônico do Simples Nacional e MEI, o DTE-SN —
           a caixa de mensagens do Portal do Simples Nacional (ou do e-CAC, com gov.br prata/ouro ou
           certificado digital). Os termos de 2026 foram disponibilizados entre 20 e 23 de março. A
-          dívida consolidada dos notificados passa de {formatBRL(1290000000000)} (R$ 12,9 bilhões).
+          dívida consolidada dos notificados passa de R$ 12,9 bilhões
+          ({formatBRL(1290000000000)}).
         </p>
       </Card>
     </div>

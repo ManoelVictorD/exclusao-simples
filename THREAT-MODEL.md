@@ -211,3 +211,11 @@ aplica está no §6 com o motivo.
   verificada item a item (seção 1 + seção 3); console totalmente silencioso
   por leitura real com Playwright headless (0 mensagens); teste adversário
   em `docs/TESTE-ADVERSARIO.md` sem vetor burlado.
+- **2026-12-10 — alertas Scorecard (A18, P2):** o code scanning lista 3
+  alertas `error` da ferramenta **Scorecard** (não de SAST): `CIIBestPracticesID`
+  (o repo não tem o selo CII Best Practices), `CodeReviewID` (o programa
+  proíbe exigir PR — baseline A15 — e o check do Scorecard exige revisão por
+  PR) e `MaintainedID` (repo com 1 dia de vida; o check mede atividade em
+  90 dias). Semgrep e CodeQL reportam **0 findings**. O repo de referência
+  `dosimetria-lgpd` tem os mesmos 3 alertas — é o estado estrutural do
+  programa para um repo novo, não uma regressão deste projeto.
