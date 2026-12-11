@@ -36,7 +36,14 @@ export function reaisToCents(reais: number): number {
   if (!Number.isFinite(reais)) {
     throw new TypeError('reaisToCents espera um número finito');
   }
-  return Math.round(Number((reais * 100).toFixed(9)));
+  const cents = Math.round(Number((reais * 100).toFixed(9)));
+  // A multiplicação pode estourar o teto de inteiro seguro (ex.: 1e308 *
+  // 100 = Infinity): sem esta guarda a função devolveria Infinity como se
+  // fosse um valor em centavos (auditoria 11/12, pass 3).
+  if (!Number.isSafeInteger(cents)) {
+    throw new TypeError('reaisToCents: valor fora da faixa segura de inteiro');
+  }
+  return cents;
 }
 
 /**
@@ -81,5 +88,11 @@ export function ceilCents(value: number): number {
   if (!Number.isFinite(value)) {
     throw new TypeError('ceilCents espera um número finito');
   }
-  return Math.ceil(value);
+  const out = Math.ceil(value);
+  // 1e308 não estoura em Math.ceil, mas não é um centavo representável:
+  // sem esta guarda a função devolveria 1e308 (auditoria 11/12, pass 3).
+  if (!Number.isSafeInteger(out)) {
+    throw new TypeError('ceilCents: valor fora da faixa segura de inteiro');
+  }
+  return out;
 }

@@ -11,6 +11,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+  addDaysISO,
   aliquotaPadrao,
   classificarDivida,
   dasMeiMensal,
@@ -75,6 +76,13 @@ describe('prazos do termo — LC 123/2006 art. 16 e LC 216/2025', () => {
   it('data inválida devolve null (nunca quebra)', () => {
     expect(dataCiencia('x')).toBeNull();
     expect(prazoRegularizacao('x')).toBeNull();
+  });
+  it('addDaysISO é total: dias absurdos devolvem null, não lançam (auditoria 11/12, pass 3)', () => {
+    expect(addDaysISO('2026-10-13', 1e9)).toBeNull();
+    expect(addDaysISO('2026-10-13', 1.5)).toBeNull();
+    expect(addDaysISO('2026-10-13', NaN)).toBeNull();
+    expect(addDaysISO('2026-10-13', 45)).toBe('2026-11-27');
+    expect(addDaysISO('x', 45)).toBeNull();
   });
   it('formatarDataBR', () => {
     expect(formatarDataBR('2027-01-01')).toBe('01/01/2027');

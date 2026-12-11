@@ -133,11 +133,16 @@ export function parseISODate(iso: string): Date | null {
   return date;
 }
 
-/** Soma dias corridos a uma data ISO e devolve "aaaa-mm-dd". */
+/** Soma dias corridos a uma data ISO e devolve "aaaa-mm-dd".
+ * Total dentro do contrato `string | null`: dias não inteiros ou que
+ * estouram o range de Date devolvem `null` em vez de lançar `RangeError`
+ * (ex.: `addDaysISO('2026-10-13', 1e9)` — auditoria 11/12, pass 3). */
 export function addDaysISO(iso: string, days: number): string | null {
   const date = parseISODate(iso);
   if (date === null) return null;
+  if (!Number.isInteger(days)) return null;
   date.setUTCDate(date.getUTCDate() + days);
+  if (Number.isNaN(date.getTime())) return null;
   return date.toISOString().slice(0, 10);
 }
 
