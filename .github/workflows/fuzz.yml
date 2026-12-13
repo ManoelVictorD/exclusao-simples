@@ -1,0 +1,32 @@
+# A46 — fuzzing em CI (fast-check, property-based) (baseline).
+# O harness é o teste adversarial com fast-check
+# (src/lib/__tests__/adversarial.test.ts): milhares de entradas aleatórias
+# no motor de cálculo; o job FALHA se qualquer invariante quebrar.
+# Actions fixadas por SHA (A17), registradas no actions.lock (A34).
+name: fuzz
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 8 * * 0'
+
+permissions:
+  contents: read
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24.24.0
+      - run: npm ci
+      - run: npx vitest run src/lib/__tests__/adversarial.test.ts
