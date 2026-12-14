@@ -47,6 +47,7 @@ export function Checklist() {
   }
 
   async function reiniciar() {
+    if (!window.confirm('Recomeçar o checklist? O progresso marcado será apagado.')) return;
     setDone([]);
     try {
       await saveChecklistState([], '');

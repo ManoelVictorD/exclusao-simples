@@ -64,3 +64,43 @@ export function vereditoDiagnostico(r: DiagnosticoRespostas): DiagnosticoVeredit
   }
   return 'sem-indicio';
 }
+
+/** Centavos inteiros finitos (foto salva nunca quebra o render). */
+const centsSchema = z
+  .number()
+  .int('Valor salvo não é inteiro em centavos.')
+  .min(-99_999_999_999_999)
+  .max(99_999_999_999_999);
+
+export const simulationLineSchema = z.object({
+  label: z.string().max(200),
+  formula: z.string().max(500),
+  cents: centsSchema,
+});
+
+/**
+ * Resultado salvo no IndexedDB, revalidado na leitura (auditoria 14/12):
+ * dado de versão antiga ou adulterado localmente é descartado com aviso,
+ * nunca injetado direto no render (formatBRL lança em não-inteiro).
+ */
+export const simulationResultSchema = z.object({
+  input: simulationInputSchema,
+  linhas: z.array(simulationLineSchema).max(50),
+  totalTributosCents: centsSchema,
+  totalMensalCents: centsSchema,
+  totalAnualCents: centsSchema,
+  dasMeiCents: centsSchema,
+  dasMeiAnualCents: centsSchema,
+  diferencaMensalCents: centsSchema,
+  vezes: z.number().finite().min(0).max(1_000_000),
+  baseIrpjCents: centsSchema,
+  baseCsllCents: centsSchema,
+});
+
+export const savedSimulationSchema = z.object({
+  id: z.number().int().positive().optional(),
+  name: z.string().max(300),
+  input: simulationInputSchema,
+  result: simulationResultSchema,
+  createdAt: z.number().finite().min(0),
+});

@@ -47,7 +47,7 @@ Esse exemplo é o dado dos testes automatizados (`src/lib/__tests__/fiscal.test.
 ```bash
 git clone https://github.com/ManoelVictorD/exclusao-simples.git
 cd exclusao-simples
-npm install
+npm ci
 npm run dev      # abre em http://localhost:5173
 ```
 
@@ -119,3 +119,6 @@ Todo número do app tem fonte (ver também a aba "Prazos e perdão"):
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE).
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

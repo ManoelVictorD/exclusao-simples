@@ -12,6 +12,7 @@
  */
 import Dexie, { type EntityTable } from 'dexie';
 import type { SimulationInput, SimulationResult } from '../lib/fiscal';
+import { savedSimulationSchema } from '../lib/schemas';
 
 export interface SavedSimulation {
   id?: number;
@@ -50,7 +51,16 @@ export const db = new ExclusaoDb();
 /** Lê o estado do checklist (ou o estado vazio, se nunca salvo). */
 export async function getChecklistState(): Promise<ChecklistState> {
   const row = await db.checklist.get(1);
-  if (row) return row;
+  // Linha corrompida/adulterada não quebra o render: saneia na leitura.
+  if (
+    row &&
+    Array.isArray(row.done) &&
+    row.done.every((d) => typeof d === 'string' && d.length <= 100) &&
+    typeof row.situacao === 'string'
+  ) {
+    return { id: 1, done: row.done.slice(0, 100), situacao: row.situacao.slice(0, 100),
+             updatedAt: Number.isFinite(row.updatedAt) ? row.updatedAt : Date.now() };
+  }
   return { id: 1, done: [], situacao: '', updatedAt: Date.now() };
 }
 
@@ -75,9 +85,32 @@ export async function saveSimulation(
   return id;
 }
 
-/** Lista as simulações salvas, da mais recente para a mais antiga. */
+/**
+ * Lista as simulações salvas, da mais recente para a mais antiga.
+ * Cada linha é revalidada com zod (auditoria 14/12): linha inválida
+ * (versão antiga/adulterada) é descartada da lista, nunca renderizada.
+ */
 export async function listSimulations(): Promise<SavedSimulation[]> {
-  return db.simulations.orderBy('createdAt').reverse().toArray();
+  const rows = await db.simulations.orderBy('createdAt').reverse().toArray();
+  return rows.filter((row) => savedSimulationSchema.safeParse(row).success);
+}
+
+/** Apaga TODOS os dados locais (simulações + checklist) — direito do titular. */
+export async function deleteAllLocalData(): Promise<void> {
+  await db.transaction('rw', db.simulations, db.checklist, async () => {
+    await db.simulations.clear();
+    await db.checklist.clear();
+  });
+}
+
+/** Exporta os dados locais validados em JSON (portabilidade/backup). */
+export async function exportLocalData(): Promise<string> {
+  const [simulations, checklist] = await Promise.all([listSimulations(), getChecklistState()]);
+  return JSON.stringify(
+    { exportadoEm: new Date().toISOString(), checklist, simulations },
+    null,
+    2,
+  );
 }
 
 /** Apaga uma simulação salva. */

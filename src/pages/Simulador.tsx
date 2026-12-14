@@ -17,8 +17,15 @@ import {
   type SimulationResult,
 } from '../lib/fiscal';
 import { parseBRLToCents, formatBRL } from '../lib/money';
-import { simulationInputSchema } from '../lib/schemas';
-import { deleteSimulation, listSimulations, saveSimulation, type SavedSimulation } from '../db/db';
+import { savedSimulationSchema, simulationInputSchema } from '../lib/schemas';
+import {
+  deleteAllLocalData,
+  deleteSimulation,
+  exportLocalData,
+  listSimulations,
+  saveSimulation,
+  type SavedSimulation,
+} from '../db/db';
 import { Card, Field, GhostButton, inputClassName, PrimaryButton, SectionTitle, WarningBanner } from '../components/ui';
 
 const DEFAULT_INPUT: SimulationInput = {
@@ -55,7 +62,7 @@ export function Simulador() {
     if (folhaCents === null) novosErros.folha = 'Informe um valor válido (0 se não tem empregados).';
     const contadorCents = parseBRLToCents(contador);
     if (contadorCents === null) novosErros.contador = 'Informe um valor válido.';
-    const aliquotaNum = Number(aliquota.replace(',', '.'));
+    const aliquotaNum = aliquota.trim() === '' ? Number.NaN : Number(aliquota.replace(',', '.'));
     if (!Number.isFinite(aliquotaNum) || aliquotaNum < 0 || aliquotaNum > 20) {
       novosErros.aliquota = 'A alíquota vai de 0 a 20%.';
     }
@@ -101,17 +108,59 @@ export function Simulador() {
   }
 
   async function apagar(id: number) {
-    await deleteSimulation(id);
-    setSalvas(await listSimulations());
+    try {
+      await deleteSimulation(id);
+      setSalvas(await listSimulations());
+      setMensagemSalvar('Simulação apagada do aparelho.');
+    } catch {
+      // Falha do IndexedDB vira mensagem em tela, nunca rejeição no console (A39).
+      setMensagemSalvar('Não foi possível apagar (IndexedDB indisponível). Tente de novo.');
+    }
+  }
+
+  async function apagarTudo() {
+    if (!window.confirm('Apagar TODAS as simulações e o progresso do checklist deste aparelho?')) return;
+    try {
+      await deleteAllLocalData();
+      setSalvas([]);
+      setResultado(null);
+      setMensagemSalvar('Todos os seus dados locais foram apagados deste aparelho.');
+    } catch {
+      setMensagemSalvar('Não foi possível apagar tudo (IndexedDB indisponível). Tente de novo.');
+    }
+  }
+
+  async function exportar() {
+    try {
+      const conteudo = await exportLocalData();
+      const url = URL.createObjectURL(new Blob([conteudo], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'exclusao-simples-meus-dados.json';
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setMensagemSalvar('Não foi possível exportar (IndexedDB indisponível). Tente de novo.');
+    }
   }
 
   function carregar(s: SavedSimulation) {
-    setFaturamento(String(s.input.faturamentoMensalCents / 100));
-    setAtividade(s.input.atividade);
-    setAliquota(String(s.input.aliquotaIcmsIssPercent));
-    setFolha(String(s.input.folhaMensalCents / 100));
-    setContador(String(s.input.contadorMensalCents / 100));
-    setResultado(s.result);
+    // Revalida a foto salva antes de tocar o estado/render (auditoria 14/12).
+    const parsed = savedSimulationSchema.safeParse(s);
+    if (!parsed.success) {
+      setMensagemSalvar(
+        'Esta simulação salva está em formato antigo ou corrompido e não foi carregada. Apague-a e simule de novo.',
+      );
+      return;
+    }
+    const valida = parsed.data;
+    setFaturamento(String(valida.input.faturamentoMensalCents / 100));
+    setAtividade(valida.input.atividade);
+    setAliquota(String(valida.input.aliquotaIcmsIssPercent));
+    setFolha(String(valida.input.folhaMensalCents / 100));
+    setContador(String(valida.input.contadorMensalCents / 100));
+    setResultado(valida.result);
+    setMensagemSalvar(null);
   }
 
   const maxBarra = resultado ? Math.max(resultado.totalMensalCents, resultado.dasMeiCents, 1) : 1;
@@ -355,6 +404,10 @@ export function Simulador() {
             Guardadas só no seu aparelho. Carregar uma simulação restaura as entradas e o resultado
             da época em que foi salva.
           </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <GhostButton onClick={() => void exportar()}>Exportar meus dados (JSON)</GhostButton>
+            <GhostButton onClick={() => void apagarTudo()}>Apagar todos os meus dados</GhostButton>
+          </div>
           <ul className="mt-4 space-y-3">
             {salvas.map((s) => (
               <li

@@ -63,3 +63,30 @@ describe('simulações salvas', () => {
     expect(await listSimulations()).toHaveLength(0);
   });
 });
+
+// --- Auditoria 14/12 (bloco B): revalidação na leitura ---
+describe('linha corrompida no IndexedDB', () => {
+  it('listSimulations descarta linha inválida e mantém a válida', async () => {
+    const result = simularCustoPosExclusao(INPUT);
+    await saveSimulation('Válida', INPUT, result);
+    // Linha adulterada/versão antiga direto na tabela (sem passar pela API).
+    await db.simulations.add({
+      name: 'Corrompida',
+      input: { ...INPUT, faturamentoMensalCents: 1.5 },
+      result: { ...result, totalMensalCents: 'muito' },
+      createdAt: Date.now() + 1000,
+    } as never);
+    const lista = await listSimulations();
+    expect(lista).toHaveLength(1);
+    expect(lista[0].name).toBe('Válida');
+  });
+  it('deleteAllLocalData apaga simulações e checklist', async () => {
+    const { deleteAllLocalData, exportLocalData } = await import('../db');
+    await saveSimulation('X', INPUT, simularCustoPosExclusao(INPUT));
+    await saveChecklistState(['dte'], '');
+    expect(JSON.parse(await exportLocalData()).simulations).toHaveLength(1);
+    await deleteAllLocalData();
+    expect(await listSimulations()).toHaveLength(0);
+    expect((await getChecklistState()).done).toEqual([]);
+  });
+});
