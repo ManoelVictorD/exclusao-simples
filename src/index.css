@@ -113,3 +113,10 @@ html {
     border-radius: 0 !important;
   }
 }
+
+/* Personalidade onda 3 (16/12/2026): alerta de exclusão — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(45deg,#991b1b10 0 10px,transparent 10px 20px)}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:8px}
+button,.botao{border-radius:8px}
+header{border-bottom:4px solid #991b1b}
