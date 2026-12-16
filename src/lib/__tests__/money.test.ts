@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ceilCents, parseBRLToCents, reaisToCents } from '../money';
+import { ceilCents, centsToReais, parseBRLToCents, reaisToCents } from '../money';
 
 describe('reaisToCents — totalidade (auditoria 11/12, pass 3)', () => {
   it('converte valores normais', () => {
@@ -34,5 +34,18 @@ describe('parseBRLToCents — agrupamento de milhar estrito', () => {
   it('aceita agrupamento bem formado', () => {
     expect(parseBRLToCents('1.234,56')).toBe(123456);
     expect(parseBRLToCents('12.345,67')).toBe(1234567);
+  });
+});
+
+// Elevação onda 9: testes que matam os mutantes dirigidos de money.ts.
+describe('centsToReais e parse negativo (mutação dirigida onda 9)', () => {
+  it('converte centavos em reais dividindo por 100', () => {
+    expect(centsToReais(1234)).toBe(12.34);
+    expect(centsToReais(0)).toBe(0);
+  });
+
+  it('rejeita valor negativo no parse', () => {
+    expect(parseBRLToCents('-12,34')).toBeNull();
+    expect(parseBRLToCents('-1')).toBeNull();
   });
 });
