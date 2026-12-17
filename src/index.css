@@ -5,7 +5,7 @@
      receita profundo e carimbo vermelho — a estética de um documento
      fiscal: serifada, numerada, com régua, selo e carimbo. Tom sério e
      acessível, para quem está com medo de perder o MEI. Nunca o
-     navy/teal/âmbar da Armadaine (#0A1628/#00D4B8/#FFB020) e nunca a
+     navy/teal/âmbar da Armadaine e nunca a
      paleta de outro projeto do programa (a dosimetria-lgpd é bordô/rosa).
      Primária verde #14532D · carimbo #B42318 · fundo #FAF6ED ·
      texto #1C2B22. */
@@ -13,7 +13,7 @@
   --color-card: #fffdf8;
   --color-ink: #1c2b22;
   --color-ink-soft: #44564a;
-  --color-ink-faint: #7a8a7f;
+  --color-ink-faint: #55665c;
   --color-verde-950: #0c2e1a;
   --color-verde-900: #123d24;
   --color-verde-800: #14532d;
@@ -115,8 +115,17 @@ html {
 }
 
 /* Personalidade onda 3 (16/12/2026): alerta de exclusão — direção própria, fora do esqueleto repetido. */
-body{background-image:repeating-linear-gradient(45deg,#991b1b10 0 10px,transparent 10px 20px)}
+body{background-image:linear-gradient(90deg,transparent 0 46px,rgba(180,35,24,.14) 46px 47px,transparent 47px),repeating-linear-gradient(0deg,transparent 0 31px,rgba(20,83,45,.06) 31px 32px)}
 h1,h2{font-family:inherit;letter-spacing:-.02em}
 section,article,.card,.cartao{border-radius:8px}
 button,.botao{border-radius:8px}
 header{border-bottom:4px solid #991b1b}
+
+/* Estado carregando (fechamento 17/12/2026, A95): skeleton de boot
+   visível até o script principal renderizar; removido na renderização.
+   Sem layout shift: altura mínima reservada, spinner com reduced-motion. */
+.estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:2rem auto;padding:1.2rem;min-height:180px;font-weight:600}
+.estado-carregando-spinner{width:28px;height:28px;border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
+.estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
+@keyframes estado-girar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.estado-carregando-spinner{animation:none}}

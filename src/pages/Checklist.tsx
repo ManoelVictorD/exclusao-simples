@@ -108,6 +108,12 @@ export function Checklist() {
               : 'Progresso salvo no seu aparelho.'
             : 'Carregando seu progresso…'}
         </p>
+        {carregado && concluidos === 0 ? (
+          <p data-estado="vazio" className="mt-3 rounded-xl bg-verde-50 px-4 py-3 text-sm font-semibold text-verde-900">
+            Nenhum passo concluído ainda. Comece pelo primeiro item do checklist abaixo —
+            o progresso fica salvo só no seu aparelho.
+          </p>
+        ) : null}
         {concluidos === total ? (
           <p className="mt-3 rounded-xl bg-verde-100 px-4 py-3 text-sm font-semibold text-verde-900">
             Checklist completo. Em janeiro de 2027, confira o enquadramento no Portal do Simples

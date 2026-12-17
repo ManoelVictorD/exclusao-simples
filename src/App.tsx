@@ -40,7 +40,7 @@ export default function App() {
                 simule quanto custa ficar fora do Simples — tudo no seu aparelho, grátis.
               </p>
             </div>
-            <span className="carimbo bg-white/5 text-sm" aria-label="Prazo final: 1º de janeiro de 2027">
+            <span className="carimbo bg-paper text-sm" aria-label="Prazo final: 1º de janeiro de 2027">
               01/01/2027
             </span>
           </div>

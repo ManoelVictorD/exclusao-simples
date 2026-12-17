@@ -159,7 +159,7 @@ export function Diagnostico({ onIrParaChecklist }: { onIrParaChecklist: () => vo
         </div>
 
         {erro ? (
-          <p role="alert" className="mt-4 text-sm font-semibold text-carimbo-600">
+          <p role="alert" data-estado="erro" className="mt-4 text-sm font-semibold text-carimbo-600">
             {erro}
           </p>
         ) : null}
