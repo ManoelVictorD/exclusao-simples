@@ -129,3 +129,37 @@ header{border-bottom:4px solid #991b1b}
 .estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
 @keyframes estado-girar{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.estado-carregando-spinner{animation:none}}
+
+/* Cores forcadas do sistema (ESP-16): o papel oficio, o verde receita
+   e o carimbo vermelho saem e entram Canvas, CanvasText, ButtonFace,
+   ButtonText, LinkText e Highlight. Nesta interface o estado mora na
+   aba selecionada, na resposta marcada do diagnostico, no passo
+   concluido do checklist, na barra de progresso e nos avisos de erro;
+   cada um ganha borda, peso ou sublinhado alem do texto. */
+@media (forced-colors: active) {
+  html, body { background: Canvas; color: CanvasText; background-image: none; }
+  .paper-texture { background-image: none; }
+  header, footer, section, article { border-color: CanvasText; box-shadow: none; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border: 1px dashed GrayText; }
+  [role="tab"] { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  [role="tab"][aria-selected="true"] { background: Highlight; color: HighlightText; border: 2px solid Highlight; font-weight: bold; text-decoration: underline; }
+  [aria-pressed="true"] { background: Highlight; color: HighlightText; border: 2px solid Highlight; font-weight: bold; }
+  input, select, textarea { background: Field; color: FieldText; border: 1px solid FieldText; }
+  input[type="checkbox"] { accent-color: Highlight; outline: 1px solid CanvasText; }
+  input[type="checkbox"]:checked { outline: 2px solid Highlight; }
+  .carimbo { background: Canvas; color: CanvasText; border: 2px solid CanvasText; outline: 1px solid CanvasText; font-weight: bold; }
+  .rule-double { border-top: 1px solid CanvasText; }
+  .rule-double::after { border-top: 1px solid CanvasText; }
+  [role="progressbar"] { background: Canvas; border: 1px solid CanvasText; }
+  [role="progressbar"] > div { background: Highlight; }
+  [role="alert"] { background: Canvas; color: CanvasText; border: 2px solid CanvasText; font-weight: bold; }
+  [role="status"], [role="note"] { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .estado-carregando { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .estado-carregando-spinner { border-color: CanvasText; border-top-color: Highlight; }
+  .estado-carregando-barra { background: GrayText; }
+  #laudo-simulacao { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
