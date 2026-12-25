@@ -157,7 +157,7 @@ describe('simulador — valores conferidos à mão', () => {
     // base IRPJ 3.200.000; excedente 1.200.000; adicional 120.000; IRPJ 480.000
     const adicional = r.linhas.find((l) => l.label.startsWith('IRPJ adicional'));
     expect(adicional?.cents).toBe(120_000);
-    expect(r.linhas.find((l) => l.label.startsWith('IRPJ -'))?.cents).toBe(480_000);
+    expect(r.linhas.find((l) => l.label.startsWith('IRPJ,'))?.cents).toBe(480_000);
   });
 
   it('faturamento zero: só o contador; diferença negativa (mais barato fora?) não — DAS continua', () => {

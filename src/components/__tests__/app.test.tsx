@@ -42,7 +42,7 @@ describe('Diagnostico', () => {
     render(<Diagnostico onIrParaChecklist={() => undefined} />);
     await user.click(screen.getByRole('button', { name: 'Sim, já abri' }));
     await user.click(screen.getByRole('button', { name: 'Não, está tudo em dia' }));
-    await user.click(screen.getByRole('button', { name: 'Sim — um Termo de Exclusão' }));
+    await user.click(screen.getByRole('button', { name: 'Sim, um Termo de Exclusão' }));
     await user.click(screen.getByRole('button', { name: /ver meu diagnóstico/i }));
     expect(await screen.findByText('Você foi notificado, siga o checklist agora')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /abrir o checklist/i })).toBeInTheDocument();
