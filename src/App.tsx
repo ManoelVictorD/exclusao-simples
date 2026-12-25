@@ -37,7 +37,7 @@ export default function App() {
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-verde-200 sm:text-base">
                 404.368 MEIs foram notificados e quem não regularizar sai do Simples Nacional em
                 01/01/2027. Descubra se você foi notificado, faça o checklist de regularização e
-                simule quanto custa ficar fora do Simples — tudo no seu aparelho, grátis.
+                simule quanto custa ficar fora do Simples, tudo no seu aparelho, grátis.
               </p>
             </div>
             <span className="carimbo bg-paper text-sm" aria-label="Prazo final: 1º de janeiro de 2027">
@@ -45,8 +45,8 @@ export default function App() {
             </span>
           </div>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-bold">
-            <span className="rounded-full bg-verde-800 px-3 py-1">LC 238/2026 — perdão das dívidas</span>
-            <span className="rounded-full bg-verde-800 px-3 py-1">DTE-SN — o único aviso oficial</span>
+            <span className="rounded-full bg-verde-800 px-3 py-1">LC 238/2026, perdão das dívidas</span>
+            <span className="rounded-full bg-verde-800 px-3 py-1">DTE-SN, o único aviso oficial</span>
             <span className="rounded-full bg-verde-800 px-3 py-1">100% offline</span>
             <span className="rounded-full bg-verde-800 px-3 py-1">Sem conta, sem envio de dados</span>
           </div>
@@ -82,13 +82,13 @@ export default function App() {
       <footer className="border-t border-verde-200 py-6">
         <div className="mx-auto max-w-5xl px-4 text-center text-xs leading-relaxed text-ink-faint sm:px-6">
           <p>
-            <strong className="text-verde-900">Exclusão Simples</strong> — ferramenta educativa para
+            <strong className="text-verde-900">Exclusão Simples</strong>, ferramenta educativa para
             o MEI notificado pela Receita Federal. Não é consultoria tributária, não é previsão do
             valor que será cobrado e não substitui o seu contador.
           </p>
           <p className="mt-1">
             Fontes: Receita Federal (notificação de 404.368 MEIs, mar/2026) · LC 123/2006 · LC
-            216/2025 · LC 238/2026 · FAQ PGFN — Perdão do MEI · Edital PGDAU 6/2026 · Código aberto
+            216/2025 · LC 238/2026 · FAQ PGFN, Perdão do MEI · Edital PGDAU 6/2026 · Código aberto
             (MIT) · Seus dados ficam no seu aparelho.
           </p>
         </div>

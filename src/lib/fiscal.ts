@@ -93,7 +93,7 @@ export function classificarDivida(tipo: TipoDivida, vencimentoISO: string): Clas
     return {
       status: 'devida',
       motivo:
-        'Data de vencimento inválida — trate como devida e confira o valor exato no Relatório de Pendências.',
+        'Data de vencimento inválida, trate como devida e confira o valor exato no Relatório de Pendências.',
     };
   }
   const corte = parseISODate(PERDAO_CUTOFF_ISO) as Date;
@@ -101,20 +101,20 @@ export function classificarDivida(tipo: TipoDivida, vencimentoISO: string): Clas
     return {
       status: 'perdoada',
       motivo:
-        'Perdoada pela LC 238/2026: INSS do DAS-MEI vencido até 13/10/2026, extinto automaticamente em 01/01/2027 — sem pedido. Condição: manter o DAS em dia nos 6 meses seguintes.',
+        'Perdoada pela LC 238/2026: INSS do DAS-MEI vencido até 13/10/2026, extinto automaticamente em 01/01/2027, sem pedido. Condição: manter o DAS em dia nos 6 meses seguintes.',
     };
   }
   if (tipo === 'inss') {
     return {
       status: 'devida',
       motivo:
-        'Devida: INSS do DAS-MEI vencido depois de 13/10/2026 — fora do corte do perdão da LC 238/2026. Pague ou parcele no Portal do Simples Nacional.',
+        'Devida: INSS do DAS-MEI vencido depois de 13/10/2026, fora do corte do perdão da LC 238/2026. Pague ou parcele no Portal do Simples Nacional.',
     };
   }
   return {
     status: 'devida',
     motivo:
-      'Devida: o perdão da LC 238/2026 cobre só a parte federal (INSS). ICMS/ISS continuam devidos — pague ou parcele no Portal do Simples Nacional.',
+      'Devida: o perdão da LC 238/2026 cobre só a parte federal (INSS). ICMS/ISS continuam devidos, pague ou parcele no Portal do Simples Nacional.',
   };
 }
 
@@ -297,36 +297,36 @@ export function simularCustoPosExclusao(input: SimulationInput): SimulationResul
 
   const linhas: SimulationLine[] = [
     {
-      label: 'IRPJ — 15% sobre o lucro presumido',
+      label: 'IRPJ, 15% sobre o lucro presumido',
       formula: `15% × ${presuncaoIrpj(input.atividade)}% da receita`,
       cents: irpj,
     },
   ];
   if (irpjAdicional > 0) {
     linhas.push({
-      label: 'IRPJ adicional — 10% sobre o presumido acima de R$ 20 mil/mês',
+      label: 'IRPJ adicional, 10% sobre o presumido acima de R$ 20 mil/mês',
       formula: '10% × (lucro presumido − R$ 20.000,00)',
       cents: irpjAdicional,
     });
   }
   linhas.push(
     {
-      label: 'CSLL — 9% sobre o lucro presumido',
+      label: 'CSLL, 9% sobre o lucro presumido',
       formula: `9% × ${presuncaoCsll(input.atividade)}% da receita`,
       cents: csll,
     },
     {
-      label: 'PIS — 0,65% sobre a receita bruta',
+      label: 'PIS, 0,65% sobre a receita bruta',
       formula: '0,65% × receita bruta',
       cents: pis,
     },
     {
-      label: 'COFINS — 3% sobre a receita bruta',
+      label: 'COFINS, 3% sobre a receita bruta',
       formula: '3% × receita bruta',
       cents: cofins,
     },
     {
-      label: `${impostoLabel} — alíquota informada por você`,
+      label: `${impostoLabel}, alíquota informada por você`,
       formula: `${input.aliquotaIcmsIssPercent}% × receita bruta`,
       cents: icmsIss,
     },
@@ -334,25 +334,25 @@ export function simularCustoPosExclusao(input: SimulationInput): SimulationResul
   if (input.folhaMensalCents > 0) {
     linhas.push(
       {
-        label: 'INSS patronal — 20% sobre a folha',
+        label: 'INSS patronal, 20% sobre a folha',
         formula: '20% × folha de salários',
         cents: inssPatronal,
       },
       {
-        label: 'FGTS — 8% sobre a folha',
+        label: 'FGTS, 8% sobre a folha',
         formula: '8% × folha de salários',
         cents: fgts,
       },
     );
   }
   linhas.push({
-    label: 'Contador — honorários mensais informados por você',
+    label: 'Contador, honorários mensais informados por você',
     formula: 'valor informado no simulador',
     cents: input.contadorMensalCents,
   });
 
   const totalTributos = linhas
-    .filter((l) => l.label !== 'Contador — honorários mensais informados por você')
+    .filter((l) => l.label !== 'Contador, honorários mensais informados por você')
     .reduce((acc, l) => acc + l.cents, 0);
   const totalMensal = linhas.reduce((acc, l) => acc + l.cents, 0);
   const dasMei = dasMeiMensal(input.atividade);

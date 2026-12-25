@@ -80,7 +80,7 @@ export function Checklist() {
     <div className="space-y-6">
       <Card>
         <SectionTitle index="02" title="Checklist de regularização">
-          Os 8 passos, na ordem do processo. Marque cada um quando terminar — o progresso fica
+          Os 8 passos, na ordem do processo. Marque cada um quando terminar, o progresso fica
           salvo no seu aparelho e sobrevive a fechar o app.
         </SectionTitle>
 
@@ -110,14 +110,13 @@ export function Checklist() {
         </p>
         {carregado && concluidos === 0 ? (
           <p data-estado="vazio" className="mt-3 rounded-xl bg-verde-50 px-4 py-3 text-sm font-semibold text-verde-900">
-            Nenhum passo concluído ainda. Comece pelo primeiro item do checklist abaixo —
-            o progresso fica salvo só no seu aparelho.
+            Nenhum passo concluído ainda. Comece pelo primeiro item do checklist abaixo, o progresso fica salvo só no seu aparelho.
           </p>
         ) : null}
         {concluidos === total ? (
           <p className="mt-3 rounded-xl bg-verde-100 px-4 py-3 text-sm font-semibold text-verde-900">
             Checklist completo. Em janeiro de 2027, confira o enquadramento no Portal do Simples
-            Nacional — e mantenha o DAS em dia de janeiro a junho para não perder o perdão.
+            Nacional, e mantenha o DAS em dia de janeiro a junho para não perder o perdão.
           </p>
         ) : null}
         <div className="mt-4">

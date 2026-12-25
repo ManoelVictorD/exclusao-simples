@@ -98,7 +98,7 @@ export function Simulador() {
     try {
       const nome =
         nomeSalvar.trim() ||
-        `${formatBRL(resultado.input.faturamentoMensalCents)}/mês — ${ATIVIDADES.find((a) => a.id === resultado.input.atividade)?.label ?? ''}`;
+        `${formatBRL(resultado.input.faturamentoMensalCents)}/mês, ${ATIVIDADES.find((a) => a.id === resultado.input.atividade)?.label ?? ''}`;
       await saveSimulation(nome, resultado.input, resultado);
       setSalvas(await listSimulations());
       setMensagemSalvar('Simulação salva no seu aparelho.');
@@ -169,9 +169,9 @@ export function Simulador() {
   return (
     <div className="space-y-6">
       <Card>
-        <SectionTitle index="03" title="Simulador — quanto custa sair do Simples?">
+        <SectionTitle index="03" title="Simulador, quanto custa sair do Simples?">
           Fora do Simples, a empresa vira microempresa no Lucro Presumido: IRPJ, CSLL, PIS,
-          COFINS, ICMS/ISS, INSS sobre a folha e contador — tudo separado, todo mês. O simulador
+          COFINS, ICMS/ISS, INSS sobre a folha e contador, tudo separado, todo mês. O simulador
           mostra a conta linha a linha, com as fórmulas à vista.
         </SectionTitle>
 
@@ -200,7 +200,7 @@ export function Simulador() {
             >
               {ATIVIDADES.map((a) => (
                 <option key={a.id} value={a.id}>
-                  {a.label} — {a.detalhe}
+                  {a.label}, {a.detalhe}
                 </option>
               ))}
             </select>
@@ -208,7 +208,7 @@ export function Simulador() {
 
           <Field
             label="Alíquota de ICMS/ISS (%)"
-            hint="Alíquota efetiva do seu estado/município — ajuste conforme a sua realidade. Padrão: 4% comércio/indústria, 3% serviços."
+            hint="Alíquota efetiva do seu estado/município, ajuste conforme a sua realidade. Padrão: 4% comércio/indústria, 3% serviços."
             error={erros.aliquota}
           >
             <input
@@ -237,7 +237,7 @@ export function Simulador() {
           </Field>
 
           <Field
-            label="Contador — honorários mensais (R$)"
+            label="Contador, honorários mensais (R$)"
             hint="Fora do Simples, a contabilidade mensal passa a ser obrigatória na prática."
             error={erros.contador}
           >
@@ -363,7 +363,7 @@ export function Simulador() {
             <p className="mt-3 text-xs leading-relaxed text-ink-faint">
               Bases presumidas: IRPJ {formatBRL(resultado.baseIrpjCents)} · CSLL{' '}
               {formatBRL(resultado.baseCsllCents)}. DAS-MEI 2026: 5% do salário mínimo (R${' '}
-              1.518,00 → R$ 75,90) + R$ 1,00 de ICMS ou R$ 5,00 de ISS —{' '}
+              1.518,00 → R$ 75,90) + R$ 1,00 de ICMS ou R$ 5,00 de ISS, {' '}
               {formatBRL(dasMeiMensal(resultado.input.atividade))} para{' '}
               {ATIVIDADES.find((a) => a.id === resultado.input.atividade)?.label.toLowerCase()}.
               O ICMS/ISS usa a alíquota informada por você ({resultado.input.aliquotaIcmsIssPercent}
@@ -373,7 +373,7 @@ export function Simulador() {
 
           <WarningBanner>
             Esta simulação é educativa e usa o Lucro Presumido com as alíquotas padrão da lei. O
-            valor real depende do seu estado, do seu município, do seu CNAE e da sua folha — e o
+            valor real depende do seu estado, do seu município, do seu CNAE e da sua folha, e o
             regime pode não ser o Lucro Presumido (há também o Lucro Real). Não é consultoria
             tributária e não substitui o seu contador.
           </WarningBanner>

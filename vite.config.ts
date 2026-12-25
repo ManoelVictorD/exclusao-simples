@@ -36,7 +36,7 @@ export default defineConfig({
           },
         ],
         lang: 'pt-BR',
-        name: 'Exclusão Simples — MEI',
+        name: 'Exclusão Simples, MEI',
         short_name: 'Exclusão Simples',
         start_url: '/exclusao-simples/',
         theme_color: '#14532D',

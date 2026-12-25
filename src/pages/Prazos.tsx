@@ -17,7 +17,7 @@ import { Card, Field, inputClassName, PrimaryButton, SectionTitle } from '../com
 
 const LINHA_DO_TEMPO: Array<{ data: string; titulo: string; texto: string; alerta?: boolean }> = [
   {
-    data: '20–23/mar/2026',
+    data: '20 a 23/mar/2026',
     titulo: 'Termos de Exclusão disponibilizados no DTE-SN',
     texto:
       'A Receita Federal disponibilizou os termos e os relatórios de pendências: 404.368 MEIs e 698.556 ME/EPP, com dívidas de ~R$ 12,9 bilhões.',
@@ -26,7 +26,7 @@ const LINHA_DO_TEMPO: Array<{ data: string; titulo: string; texto: string; alert
     data: '45 dias após a disponibilização',
     titulo: 'Ciência automática do termo',
     texto:
-      'Quem não leu o termo em até 45 dias teve a ciência automática no 45º dia — e o prazo de 90 dias começou a correr mesmo sem leitura.',
+      'Quem não leu o termo em até 45 dias teve a ciência automática no 45º dia, e o prazo de 90 dias começou a correr mesmo sem leitura.',
   },
   {
     data: '90 dias da ciência',
@@ -45,11 +45,11 @@ const LINHA_DO_TEMPO: Array<{ data: string; titulo: string; texto: string; alert
     data: '01/jan/2027',
     titulo: 'Exclusão + perdão entram em vigor',
     texto:
-      'Quem não regularizou sai do Simples Nacional (e do MEI) nesta data. No mesmo dia, as dívidas perdoadas são extintas automaticamente, sem pedido — e o teto do MEI sobe para R$ 110 mil/ano.',
+      'Quem não regularizou sai do Simples Nacional (e do MEI) nesta data. No mesmo dia, as dívidas perdoadas são extintas automaticamente, sem pedido, e o teto do MEI sobe para R$ 110 mil/ano.',
     alerta: true,
   },
   {
-    data: 'jan–jun/2027',
+    data: 'jan a jun/2027',
     titulo: 'DAS em dia: condição do perdão',
     texto:
       'Para manter o perdão, o MEI precisa pagar em dia as guias mensais do DAS durante os seis meses seguintes à entrada em vigor da lei.',
@@ -65,18 +65,18 @@ const LINHA_DO_TEMPO: Array<{ data: string; titulo: string; texto: string; alert
     data: 'jan/2027',
     titulo: 'Nova opção pelo MEI',
     texto:
-      'O pedido para voltar a ser MEI é feito em janeiro — depois de quitar ou parcelar o que restou devido.',
+      'O pedido para voltar a ser MEI é feito em janeiro, depois de quitar ou parcelar o que restou devido.',
   },
 ];
 
 const FONTES: Array<{ titulo: string; url: string; detalhe: string }> = [
   {
-    titulo: 'PGFN — Perguntas Frequentes: Perdão do MEI (LC 238/2026)',
+    titulo: 'PGFN, Perguntas Frequentes: Perdão do MEI (LC 238/2026)',
     url: 'https://www.gov.br/pgfn/pt-br/servicos/perguntas-frequentes/perguntas-frequentes-perdao-do-mei',
     detalhe: 'O que é perdoado, o que fica de fora, a condição dos 6 meses e a extinção automática em 01/01/2027.',
   },
   {
-    titulo: 'Receita Federal — Termo de Exclusão do Simples Nacional',
+    titulo: 'Receita Federal, Termo de Exclusão do Simples Nacional',
     url: 'https://www.gov.br/receitafederal/pt-br',
     detalhe: 'Comunicado oficial da notificação dos 404.368 MEIs e do procedimento pelo DTE-SN.',
   },
@@ -134,7 +134,7 @@ export function Prazos() {
     <div className="space-y-6">
       <Card>
         <SectionTitle index="04" title="Prazos e perdão">
-          As datas que decidem o seu caso — e a diferença entre o que a lei perdoa e o que
+          As datas que decidem o seu caso, e a diferença entre o que a lei perdoa e o que
           continua devido. Tudo com a fonte ao lado.
         </SectionTitle>
 
@@ -174,9 +174,9 @@ export function Prazos() {
               onChange={(e) => setTipo(e.target.value as TipoDivida)}
               aria-label="Tipo da dívida"
             >
-              <option value="inss">INSS — contribuição previdenciária do DAS-MEI</option>
-              <option value="icms">ICMS — imposto estadual (comércio/indústria)</option>
-              <option value="iss">ISS — imposto municipal (serviços)</option>
+              <option value="inss">INSS, contribuição previdenciária do DAS-MEI</option>
+              <option value="icms">ICMS, imposto estadual (comércio/indústria)</option>
+              <option value="iss">ISS, imposto municipal (serviços)</option>
             </select>
           </Field>
           <Field label="Vencimento da guia" hint="Formato aaaa-mm-dd, ex.: 2026-06-20.">
@@ -207,7 +207,7 @@ export function Prazos() {
             role="status"
           >
             <p className="font-display text-lg font-bold text-verde-950">
-              {classificacao.status === 'perdoada' ? 'Perdoada' : 'Devida'} —{' '}
+              {classificacao.status === 'perdoada' ? 'Perdoada' : 'Devida'}, {' '}
               {tipo === 'inss' ? 'INSS do DAS-MEI' : tipo.toUpperCase()} vencido em{' '}
               {formatarDataBR(vencimento)}
             </p>
@@ -273,7 +273,7 @@ export function Prazos() {
           </dl>
         ) : null}
         <p className="mt-3 text-xs leading-relaxed text-ink-faint">
-          Corte do perdão: {formatarDataBR(PERDAO_CUTOFF_ISO)} — INSS do DAS-MEI vencido até esta
+          Corte do perdão: {formatarDataBR(PERDAO_CUTOFF_ISO)}, INSS do DAS-MEI vencido até esta
           data é extinto em 01/01/2027, sem pedido.
         </p>
       </Card>
@@ -282,15 +282,14 @@ export function Prazos() {
         <h2 className="font-display text-lg font-bold text-verde-900">Desenrola e transação</h2>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl border border-verde-200 bg-white p-4">
-            <p className="font-display text-base font-bold text-verde-900">Desenrola 3.0 — dívidas com bancos</p>
+            <p className="font-display text-base font-bold text-verde-900">Desenrola 3.0, dívidas com bancos</p>
             <p className="mt-1 text-sm leading-relaxed text-ink-soft">
               Renegociação das dívidas bancárias de MEIs, com desconto mínimo de 90% nos leilões
-              de carteiras (Prospera MEI). O perdão da LC 238/2026 não cobre dívida com banco —
-              procure o seu banco.
+              de carteiras (Prospera MEI). O perdão da LC 238/2026 não cobre dívida com banco, procure o seu banco.
             </p>
           </div>
           <div className="rounded-xl border border-verde-200 bg-white p-4">
-            <p className="font-display text-base font-bold text-verde-900">Transação PGFN — dívida inscrita</p>
+            <p className="font-display text-base font-bold text-verde-900">Transação PGFN, dívida inscrita</p>
             <p className="mt-1 text-sm leading-relaxed text-ink-soft">
               Dívida já inscrita em dívida ativa se resolve por transação: o Edital PGDAU 6/2026
               dá desconto de até 70% (multas, juros e encargos) e pagamento em até 145 meses.

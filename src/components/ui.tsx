@@ -54,7 +54,7 @@ export function WarningBanner({ children }: { children: ReactNode }) {
       role="note"
       className="rounded-xl border border-carimbo-600/40 bg-carimbo-50 px-4 py-3 text-sm leading-relaxed text-verde-950"
     >
-      <strong className="font-display">Atenção — simulação educativa.</strong> {children}
+      <strong className="font-display">Atenção, simulação educativa.</strong> {children}
     </div>
   );
 }

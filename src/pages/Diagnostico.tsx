@@ -41,7 +41,7 @@ const PERGUNTAS: Pergunta[] = [
     id: 'avisoRecebido',
     pergunta: 'Você recebeu algum aviso da Receita Federal sobre exclusão do Simples?',
     opcoes: [
-      { id: 'termo', label: 'Sim — um Termo de Exclusão' },
+      { id: 'termo', label: 'Sim, um Termo de Exclusão' },
       { id: 'cobranca', label: 'Só cobrança de dívida, sem termo' },
       { id: 'nenhum', label: 'Nenhum aviso' },
       { id: 'nao-sei', label: 'Não sei dizer' },
@@ -51,25 +51,25 @@ const PERGUNTAS: Pergunta[] = [
 
 const VEREDITOS = {
   notificado: {
-    titulo: 'Você foi notificado — siga o checklist agora',
+    titulo: 'Você foi notificado, siga o checklist agora',
     texto:
-      'Quem recebe o Termo de Exclusão e não regulariza sai do Simples Nacional em 01/01/2027 — e sai do MEI junto. O prazo de 90 dias corre da ciência do termo. Vá para a aba Checklist e faça os 8 passos, começando pelo Relatório de Pendências.',
+      'Quem recebe o Termo de Exclusão e não regulariza sai do Simples Nacional em 01/01/2027, e sai do MEI junto. O prazo de 90 dias corre da ciência do termo. Vá para a aba Checklist e faça os 8 passos, começando pelo Relatório de Pendências.',
     tom: 'bg-carimbo-50 border-carimbo-600',
   },
   risco: {
-    titulo: 'Você está no grupo de risco — confira o DTE-SN hoje',
+    titulo: 'Você está no grupo de risco, confira o DTE-SN hoje',
     texto:
-      'DAS em atraso é o motivo da exclusão: em 2026 a Receita notificou 404.368 MEIs por débito. O aviso só chega pelo DTE-SN — carta e e-mail não existem. Abra o DTE-SN hoje e veja se há um Termo de Exclusão no seu CNPJ.',
+      'DAS em atraso é o motivo da exclusão: em 2026 a Receita notificou 404.368 MEIs por débito. O aviso só chega pelo DTE-SN, carta e e-mail não existem. Abra o DTE-SN hoje e veja se há um Termo de Exclusão no seu CNPJ.',
     tom: 'bg-carimbo-50 border-carimbo-600',
   },
   'pode-ter-sido-notificado': {
     titulo: 'Você pode ter sido notificado sem saber',
     texto:
-      'A ciência do termo acontece na primeira leitura — ou automaticamente no 45º dia, mesmo sem você abrir nada. Se você nunca abriu o DTE-SN, não dá para afirmar que não foi notificado. Abra o DTE-SN hoje: são 2 minutos e é a única forma de saber.',
+      'A ciência do termo acontece na primeira leitura, ou automaticamente no 45º dia, mesmo sem você abrir nada. Se você nunca abriu o DTE-SN, não dá para afirmar que não foi notificado. Abra o DTE-SN hoje: são 2 minutos e é a única forma de saber.',
     tom: 'bg-verde-50 border-verde-600',
   },
   'sem-indicio': {
-    titulo: 'Nada indica notificação — mas confira o DTE-SN para ter certeza',
+    titulo: 'Nada indica notificação, mas confira o DTE-SN para ter certeza',
     texto:
       'DAS em dia e nenhum aviso: você está fora do grupo notificado por débito. Mesmo assim, vale abrir o DTE-SN uma vez: é lá que a Receita fala com você, e a conferência leva 2 minutos. Depois, use o simulador para entender o que aconteceria se um dia você saísse do Simples.',
     tom: 'bg-verde-50 border-verde-600',
@@ -102,7 +102,7 @@ export function Diagnostico({ onIrParaChecklist }: { onIrParaChecklist: () => vo
     <div className="space-y-6">
       <Card>
         <SectionTitle index="01" title="Você foi notificado?">
-          3 perguntas, 1 minuto — e você descobre se precisa agir agora. Nenhuma resposta sai do
+          3 perguntas, 1 minuto, e você descobre se precisa agir agora. Nenhuma resposta sai do
           seu aparelho.
         </SectionTitle>
 
@@ -126,7 +126,7 @@ export function Diagnostico({ onIrParaChecklist }: { onIrParaChecklist: () => vo
           <div className="rounded-xl bg-carimbo-50 p-4 text-center">
             <p className="font-display text-3xl font-bold text-carimbo-600">01/01/2027</p>
             <p className="mt-1 text-xs font-semibold text-ink-soft">
-              quem não regularizar sai do Simples — e do MEI
+              quem não regularizar sai do Simples, e do MEI
             </p>
           </div>
         </div>
@@ -185,8 +185,7 @@ export function Diagnostico({ onIrParaChecklist }: { onIrParaChecklist: () => vo
         <h2 className="font-display text-lg font-bold text-verde-900">Por que você pode não saber?</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">
           A Receita Federal <strong>não manda carta nem e-mail</strong>. A comunicação é feita
-          exclusivamente pelo Domicílio Tributário Eletrônico do Simples Nacional e MEI, o DTE-SN —
-          a caixa de mensagens do Portal do Simples Nacional (ou do e-CAC, com gov.br prata/ouro ou
+          exclusivamente pelo Domicílio Tributário Eletrônico do Simples Nacional e MEI, o DTE-SN, a caixa de mensagens do Portal do Simples Nacional (ou do e-CAC, com gov.br prata/ouro ou
           certificado digital). Os termos de 2026 foram disponibilizados entre 20 e 23 de março. A
           dívida consolidada dos notificados passa de R$ 12,9 bilhões
           ({formatBRL(1290000000000)}).
