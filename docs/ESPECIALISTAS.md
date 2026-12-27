@@ -31,3 +31,31 @@ Divergência resolve-se por evidência/critério da disciplina, nunca média.
 | ESP-19 Release/supply chain | PASSA | método supply chain (pinning exato, lockfile, SBOM/Scorecard), critério deps novas justificadas e fixadas → CI |
 | ESP-20 Observabilidade/incidente | PASSA | método SRE observabilidade (uptime, console-zero, runbook), critério workflows ativos → repo |
 | ESP-21 Dados/ML/IA | N/A — sem modelo ML/IA executando neste repo (superfície inexistente) | — |
+
+## Passada ESP-08 a ESP-14 de 2026-12-27 (baseline A183)
+
+Base conferida: c10beeb. Checklist de regularização e simulador do
+custo pós-exclusão do Simples para o MEI notificado, tudo local e
+offline em PWA com IndexedDB.
+
+- ESP-08 desktop: N/A. Entrega é PWA instalável no celular e no
+  navegador; sem Electron, sem binário desktop entregue.
+- ESP-09 IoT: N/A. Nenhum aparelho ou firmware; a entrada é a dívida
+  que o MEI lê no Relatório de Pendências e digita.
+- ESP-10 limitação adaptativa no cliente: N/A nomeado. O simulador
+  não consulta serviço externo com cota: alíquotas, tetos e prazos são
+  parâmetros versionados no próprio aplicativo, com zero chamadas de
+  API por simulação. Decisão e gatilho em docs/SLO.md.
+- ESP-11 WebSocket com origem estranha: N/A. Sem servidor próprio e
+  sem WebSocket; o estado vive no IndexedDB do aparelho.
+- ESP-12 teste decidido antes da entrega (SSDF PW.8): PASSA. Tipos
+  pelo ponto cego da revisão: partição da classificação da dívida no
+  corte do perdão, testes de esquema e de banco local, fuzz de
+  entrada fiscal e mutação já no CI. Achado triado: data impossível
+  no calendário cai para devida com orientação, nunca para perdoada.
+- ESP-13 governança em privacidade (LGPD, art. 50): PASSA, programa
+  em PRIVACY.md sobre dívidas, faturamento e checklist do MEI.
+- ESP-14 partição de equivalência (ISTQB 4.2.1): PASSA, 7 de 7
+  partições do classificarDivida em
+  tests/particao-divida-a183.test.ts, incluindo o dia exato do corte
+  e data inválida, mais as quatro atividades do DAS mensal.
