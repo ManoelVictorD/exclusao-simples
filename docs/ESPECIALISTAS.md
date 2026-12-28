@@ -59,3 +59,13 @@ offline em PWA com IndexedDB.
   partições do classificarDivida em
   tests/particao-divida-a183.test.ts, incluindo o dia exato do corte
   e data inválida, mais as quatro atividades do DAS mensal.
+
+## Semanal 28/12/2026, frente C: botoes fora do viewport
+
+Decisao com prova visual: em 320, 390 e 430px a aba Prazos e perdao
+ficava fora da tela, atras de rolagem interna da lista de abas sem
+indicacao clara de que havia mais uma secao. Nao era artefato de
+metodo. Correcao: a lista de abas quebra em linhas, preservando a
+identidade e o alvo de toque. Reverificado nas larguras afetadas e
+em 768px, sem rolagem horizontal da pagina e com todas as abas
+visiveis.
