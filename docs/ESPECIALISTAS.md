@@ -69,3 +69,6 @@ metodo. Correcao: a lista de abas quebra em linhas, preservando a
 identidade e o alvo de toque. Reverificado nas larguras afetadas e
 em 768px, sem rolagem horizontal da pagina e com todas as abas
 visiveis.
+Baseline visual mobile atualizada com a captura do CI desta
+correcao, conferida visualmente: a quarta aba aparece na segunda
+linha, sem corte e sem rolagem interna.
