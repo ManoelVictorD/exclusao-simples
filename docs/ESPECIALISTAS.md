@@ -72,3 +72,12 @@ visiveis.
 Baseline visual mobile atualizada com a captura do CI desta
 correcao, conferida visualmente: a quarta aba aparece na segunda
 linha, sem corte e sem rolagem interna.
+
+## ESP-15 a ESP-21 (2026-12-28)
+
+Matriz conferida no código e aplicada nesta passada. ESP-15 N/A:
+passo a passo em texto e formulário; ícones do manifesto não são imagem de conteúdo, sem srcset a declarar. ESP-16 PASSA: cada aba (diagnóstico, checklist, simulador e prazos e perdão) atualiza o título da página ao abrir. ESP-17 PASSA:
+navegação abortada de propósito no QA visual ficou justificada no lugar e o check-links declara o arquivo ilegível. ESP-18 PASSA: .env.example novo com CHROME_PATH, CHROMIUM_EXECUTABLE, CI e ESP14_ROOT, sem valor real. ESP-19 PASSA: Job de revisão de dependência no ci.yml restrito a pull request, severidade alta reprovando, ação presa por SHA completo. ESP-20 PASSA: Critério próprio de chamado humano no docs/SLO.md: só com urgência, ação possível e impacto visível ao mesmo tempo. ESP-21 N/A:
+regras de notificação e regularização do MEI, sem modelo treinado nem serviço de inferência.
+
+Resultado prática a prática: ESP-15 N/A; ESP-16 PASSA; ESP-17 PASSA; ESP-18 PASSA; ESP-19 PASSA; ESP-20 PASSA; ESP-21 N/A.

@@ -4,7 +4,7 @@
  * Abas: Diagnóstico · Checklist · Simulador · Prazos e perdão. O app é
  * 100% local: nenhum dado sai do aparelho, não há conta nem servidor.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Diagnostico } from './pages/Diagnostico';
 import { Checklist } from './pages/Checklist';
 import { Simulador } from './pages/Simulador';
@@ -21,6 +21,14 @@ const TABS: Array<{ id: Tab; label: string }> = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('diagnostico');
+  useEffect(() => {
+    document.title = {
+      diagnostico: 'Diagnóstico: Exclusão Simples, o MEI notificado passo a passo',
+      checklist: 'Checklist de regularização: Exclusão Simples',
+      simulador: 'Simulador de débitos: Exclusão Simples',
+      prazos: 'Prazos e perdão: Exclusão Simples',
+    }[tab];
+  }, [tab]);
 
   return (
     <div className="paper-texture min-h-screen">
