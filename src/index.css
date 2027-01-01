@@ -163,3 +163,11 @@ header{border-bottom:4px solid #991b1b}
   :focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   ::selection { background: Highlight; color: HighlightText; }
 }
+/* CLS (auditoria 2027-01-01): em ate 336px o h1 em Fraunces quebra em
+   2 linhas (90px), mas a fonte de reserva (Georgia) cabe em 1 (45px);
+   sem reserva, a troca de fonte empurrava o cabecalho inteiro (+45px,
+   CLS 0,0493 em 320px). Reservar as 2 linhas so onde o titulo final
+   realmente quebra: nenhum espaco morto no estado final. */
+@media (max-width: 21rem) {
+  header h1 { min-height: 5.625rem; }
+}
