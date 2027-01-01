@@ -174,3 +174,8 @@ header{border-bottom:4px solid #991b1b}
 @media (max-width: 21rem) {
   header h1 { min-height: var(--altura-titulo-duas-linhas); }
 }
+/* Boot sem salto (CLS): o placeholder tem 180px e o app ocupa a tela;
+   sem altura minima no #root o body crescia de 212px para a viewport
+   na montagem (CLS 0,0457). Este CSS vai no <head> do build. */
+body { margin: 0; }
+#root { min-height: 100dvh; }

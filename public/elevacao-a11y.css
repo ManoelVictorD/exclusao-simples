@@ -1,0 +1,35 @@
+:root{
+  --skip-fora: -9999px;
+  --skip-y: .6rem;
+  --skip-x: 1rem;
+  --skip-fundo: #111827;
+  --skip-texto: #fff;
+}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:var(--skip-fora);top:0;padding:var(--skip-y) var(--skip-x);background:var(--skip-fundo);color:var(--skip-texto);z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Boot sem salto (CLS, auditoria 2027-01-01): este arquivo e o unico CSS
+   no <head> antes do bundle; sem isto o placeholder de carregamento
+   nascia sem estilo e o body com margem, e a montagem do app deslocava
+   a pagina (CLS 0,0457). Mesmas medidas do estado em src/index.css,
+   como tokens de boot porque o bundle ainda nao carregou. */
+:root{
+  --boot-largura:1120px;
+  --boot-margem:2rem;
+  --boot-espaco:1.2rem;
+  --boot-altura:180px;
+  --boot-gap:.8rem;
+  --boot-spinner:28px;
+  --boot-barra-largura:420px;
+  --boot-barra-altura:14px;
+  --boot-barra-raio:7px;
+  --boot-fonte:system-ui,sans-serif;
+  --boot-peso:600;
+}
+body{margin:0}
+#root{min-height:100dvh}
+.estado-carregando{display:flex;flex-direction:column;gap:var(--boot-gap);align-items:flex-start;max-width:var(--boot-largura);margin:var(--boot-margem) auto;padding:var(--boot-espaco);min-height:var(--boot-altura);font-weight:var(--boot-peso);font-family:var(--boot-fonte)}
+.estado-carregando-spinner{width:var(--boot-spinner);height:var(--boot-spinner);border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
+.estado-carregando-barra{display:block;width:min(var(--boot-barra-largura),80%);height:var(--boot-barra-altura);border-radius:var(--boot-barra-raio);background:currentColor;opacity:.18}
+@keyframes estado-girar{to{transform:rotate(360deg)}}
