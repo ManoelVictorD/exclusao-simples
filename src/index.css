@@ -168,6 +168,9 @@ header{border-bottom:4px solid #991b1b}
    sem reserva, a troca de fonte empurrava o cabecalho inteiro (+45px,
    CLS 0,0493 em 320px). Reservar as 2 linhas so onde o titulo final
    realmente quebra: nenhum espaco morto no estado final. */
+:root {
+  --altura-titulo-duas-linhas: 5.625rem;
+}
 @media (max-width: 21rem) {
-  header h1 { min-height: 5.625rem; }
+  header h1 { min-height: var(--altura-titulo-duas-linhas); }
 }
